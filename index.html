@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yes or No Game</title>
+
+<style>
+  body {
+    font-family: "Comic Sans MS", Arial, sans-serif;
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+  }
+
+  h1 {
+    font-size: clamp(22px, 6vw, 30px);
+    margin-bottom: 10px;
+  }
+
+  p {
+    margin-bottom: 20px;
+    font-size: clamp(14px, 4vw, 18px);
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(90px, 1fr));
+    gap: 14px;
+    max-width: 360px;
+    margin: auto;
+  }
+
+  .box {
+    aspect-ratio: 1 / 1;
+    background: #6c63ff;
+    color: white;
+    font-size: clamp(32px, 8vw, 44px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 6px 0 #4b47c9;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+
+  .box:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #4b47c9;
+  }
+
+  .box.revealed {
+    cursor: default;
+    box-shadow: none;
+    font-size: clamp(40px, 10vw, 56px);
+  }
+
+  .yes {
+    background: #8fd694;
+  }
+
+  .no {
+    background: #f28b82;
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 12px 26px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    background: #ff9800;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #e68900;
+  }
+
+  button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #e68900;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Yes or No Game 🎉</h1>
+<p>Tap a box!</p>
+
+<div class="container" id="container"></div>
+
+<button onclick="resetGame()">🔄 Reset</button>
+
+<script>
+  const container = document.getElementById("container");
+  const answers = [];
+
+  function generateAnswers() {
+    answers.length = 0;
+    for (let i = 0; i < 6; i++) {
+      answers.push(Math.random() < 0.5 ? "Yes" : "No");
+    }
+  }
+
+  function renderBoxes() {
+    container.innerHTML = "";
+    answers.forEach(answer => {
+      const box = document.createElement("div");
+      box.className = "box";
+      box.textContent = "?";
+
+      box.addEventListener("click", () => {
+        if (!box.classList.contains("revealed")) {
+          if (answer === "Yes") {
+            box.textContent = "🎤🎶";   // Concert
+            box.classList.add("yes");
+          } else {
+            box.textContent = "🏠";     // Home
+            box.classList.add("no");
+          }
+          box.classList.add("revealed");
+        }
+      });
+
+      container.appendChild(box);
+    });
+  }
+
+  function resetGame() {
+    generateAnswers();
+    renderBoxes();
+  }
+
+  resetGame();
+</script>
+
+</body>
+</html>
